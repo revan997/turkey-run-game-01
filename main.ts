@@ -1,16 +1,17 @@
-// A working turkey-run-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Turkey Dodge, a
-// plain 2D canvas game where a turkey dodges the carving knives falling at it and catches corn, with a
-// title screen, score, lives and levels, game over and restart, flat colours and no sound. Build your
-// own turkey escape game (any genre: a runner, stealth, an arcade game; any library you vendor under
-// game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Turkey Run — a turkey escape game for turkey-run-game-01 (Node 22, standard library only).
+// The game lives in game/: plain static files a desktop browser loads offline — game/index.html
+// and its ES modules, no library, no network request. It is a side-scrolling runner: a turkey
+// sprints from the farmer through three stages (Farmyard, Barnyard, Kitchen), jumping and
+// duck-sliding past ovens, swinging carving knives, fences, hay bales and mud, grabbing corn to
+// push the farmer back. Three lives, a HUD of score, distance, hearts and the farmer gap bar,
+// and an escape at 1500 m or a caught screen, both with restart. Sounds are synthesized WebAudio.
+// This program hands the game in: it copies game/ and screenshots/ from beside this file to
+// /output and writes /output/dossier.json, the summary the judge reads, with the vendored
+// make.fun library. Leave vendor/makefun-game.ts untouched: the scorer rebuilds the dossier
+// with its own copy and compares the two byte for byte.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
